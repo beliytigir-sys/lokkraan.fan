@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f7fb">
+<title>Кошелёк — задания и выплаты</title>
+<style>
+:root{--bg:#f6f7fb;--ink:#10131b;--muted:#858b98;--green:#079766;--green2:#0aa56f;--card:#fff;--line:#edf0f5;--blue:#1679d8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}button{cursor:pointer; -webkit-tap-highlight-color:transparent}button,.method,.transaction,.task{transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease}button:active,.method:active{transform:scale(.975)}.primary:active,.white-btn:active,.do-btn:active{filter:brightness(.96)}.app{width:100%;max-width:460px;margin:0 auto;min-height:100vh;padding:15px 14px 108px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:8px 0 20px}.top h1{font-size:27px;line-height:1.15;margin:0 0 6px;font-weight:720;letter-spacing:-.55px}.sub{font-size:15px;color:var(--muted)}
+.bell{font-size:25px;color:#596272}.balance{min-height:142px;border-radius:19px;background:linear-gradient(120deg,#079b6a,#35bf7e);color:white;padding:17px 16px;display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:12px;row-gap:8px;position:relative;overflow:hidden}.balance:after{content:"";position:absolute;width:260px;height:180px;border-radius:50%;background:#ffffff0d;right:-55px;bottom:-110px}
+.wallet-symbol{width:52px;height:52px;border-radius:50%;background:#ffffff25;display:grid;place-items:center;grid-column:1;grid-row:1 / span 2}.wallet-symbol svg{width:29px;height:29px}.balance-copy{min-width:0;z-index:1;grid-column:2;grid-row:1}.balance-label{font-size:14px;opacity:.92}.amount{font-size:clamp(25px,6.8vw,32px);font-weight:760;line-height:1.25;white-space:nowrap;letter-spacing:-.7px}.amount small{font-size:18px;letter-spacing:0}.balance-note{font-size:12px;opacity:.9;margin-top:2px}
+.white-btn{grid-column:2;grid-row:2;justify-self:start;margin:0;background:#fff;color:#078c61;border:0;border-radius:12px;padding:10px 18px;min-height:38px;font-weight:720;font-size:14px;z-index:1;white-space:nowrap;box-shadow:0 2px 8px #075f4420}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0 27px}.quick button{border:0;background:#fff;border-radius:16px;height:101px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;font-size:14px;color:var(--ink)}
+.qicon{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:25px}.qgreen{background:#e1f6ec;color:#0b9668}.qblue{background:#e6f3ff;color:#1679d8}.qpurple{background:#eee9ff;color:#6745c8}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px}.section-head h2{font-size:22px;letter-spacing:-.4px;margin:0}.muted-select{border:0;background:transparent;color:var(--muted);font-size:14px;padding:5px}
+.transactions,.task-list{display:flex;flex-direction:column;gap:7px}.transaction{background:#fff;border-radius:16px;min-height:85px;padding:12px 13px;display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px}
+.bank-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;overflow:hidden;background:#fff}.bank-icon img{width:100%;height:100%;object-fit:contain}.bank-icon svg{width:100%;height:100%}
+.tx-title{font-size:15px;font-weight:680;margin-bottom:3px}.tx-sub,.tx-date{font-size:13px;color:var(--muted);line-height:1.45}.tx-right{text-align:right;white-space:nowrap}.tx-amount{font-size:16px;color:#079568;font-weight:730;margin-bottom:5px}.tx-amount.negative{color:#d95b5b}.success{display:inline-flex;align-items:center;gap:5px;border-radius:20px;background:#e7f8ef;color:#16895f;padding:5px 9px;font-size:12px}
+.more{margin:12px 0 26px;width:100%;height:44px;border:0;border-radius:14px;background:#f0f1f5;color:#555e6c;font-size:14px}
+.withdraw-title{font-size:22px;font-weight:720;margin:0 0 5px}.withdraw-sub{color:var(--muted);font-size:14px;margin-bottom:14px}.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.method{background:#fff;border-radius:16px;padding:13px 10px;min-height:115px;position:relative}.method .bank-icon{width:49px;height:49px;margin-bottom:8px}.method b{display:block;font-size:14px;margin-bottom:4px}.method small{color:var(--muted);font-size:12px}
+.page{display:none}.page.active{display:block;animation:pageIn .24s ease-out both}@keyframes pageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}.tasks-header{display:flex;align-items:center;gap:14px;margin:8px 0 18px}.back{border:0;background:transparent;font-size:31px;padding:0;color:#111;line-height:1}.tasks-title{font-size:22px;font-weight:720;letter-spacing:-.4px}.tasks-total{font-size:14px;color:var(--muted);margin-top:4px}.filter{margin-left:auto;border:0;border-radius:18px;background:#f0f1f5;padding:12px 14px;font-size:14px;max-width:120px}
+.task{min-height:82px;background:#fff;border-radius:16px;padding:10px 11px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:11px;align-items:center}
+.app-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;overflow:hidden;background:#fff}.app-icon svg{width:100%;height:100%}.task-name{font-size:15px;font-weight:680;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.task-date{font-size:13px;color:var(--muted)}.reward{font-size:15px;color:#079568;font-weight:720;white-space:nowrap}.task-action{grid-column:2/4;display:flex;align-items:center;justify-content:space-between;margin-top:-2px}.task-link{color:#68717f;text-decoration:none;font-size:12px}.do-btn{border:0;background:#e7f7ef;color:#078b60;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700}.do-btn.done{background:#e5f7ec;color:#13885e}.task.completed{border:1px solid #d9f0e3}.task{animation:taskIn .25s ease both}@keyframes taskIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.history-summary{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;display:flex;justify-content:space-between;gap:12px}.history-summary small{color:var(--muted);display:block;margin-bottom:5px}.history-summary strong{font-size:21px;color:var(--green)}
+.panel{background:#fff;border-radius:17px;padding:16px;margin:12px 0}.panel h3{margin:0 0 12px;font-size:17px}.field{display:block;margin:10px 0}.field span{display:block;color:#69717e;font-size:13px;margin:0 0 6px}.field input,.field textarea,.field select,.modal input,.modal textarea,.modal select{width:100%;border:1px solid #e1e5eb;background:#fff;border-radius:11px;padding:12px 13px;font-size:15px;outline:none;color:var(--ink)}.field textarea{min-height:76px;resize:vertical}.primary{width:100%;border:0;border-radius:12px;background:var(--green);color:white;padding:13px 15px;font-size:15px;font-weight:700;margin-top:7px}.secondary{border:0;border-radius:11px;background:#f0f2f5;color:#444e5d;padding:10px 13px;font-size:13px;font-weight:650}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1;min-width:0}
+.profile-head{display:flex;align-items:center;gap:14px}.avatar{width:76px;height:76px;border-radius:50%;background:#e6f7ef;color:var(--green);display:grid;place-items:center;font-size:29px;font-weight:700;overflow:hidden;flex-shrink:0}.avatar img{width:100%;height:100%;object-fit:cover}.profile-name{font-size:19px;font-weight:720}.profile-status{font-size:13px;color:var(--muted);margin-top:4px}.file-label{display:inline-block;background:#eef8f2;color:#078c61;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:650}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(460px,100%);height:88px;padding:9px 9px calc(9px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(12px);display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #f0f1f4;z-index:5}.navitem{border:0;background:transparent;color:#858b98;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;font-size:12px}.navicon{font-size:24px;line-height:1}.navitem.active{color:#079766;font-weight:700}
+.modal-backdrop{position:fixed;inset:0;background:#11182766;display:none;align-items:flex-end;justify-content:center;z-index:10}.modal-backdrop.show{display:flex}.modal{width:min(520px,100%);max-height:88vh;overflow:auto;background:white;border-radius:23px 23px 0 0;padding:22px 19px 32px}.modal h3{margin:0 0 7px;font-size:20px}.modal p{color:var(--muted);font-size:13px;line-height:1.45}.close{float:right;border:0;background:#f1f2f5;border-radius:50%;width:31px;height:31px;font-size:19px}
+.empty{background:#fff;border-radius:16px;padding:22px;text-align:center;color:var(--muted);font-size:14px}.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:9px}.tag{font-size:11px;color:#16885f;background:#e7f8ef;border-radius:20px;padding:4px 8px}
+@media(max-width:340px){.amount{font-size:23px}.amount small{font-size:15px}.balance{grid-template-columns:42px minmax(0,1fr);padding:14px 11px;column-gap:8px}.wallet-symbol{width:42px;height:42px}.white-btn{padding:8px 13px;font-size:13px}.task-name{font-size:13px}.task-action{gap:8px}.task-link{font-size:11px}.do-btn{padding:7px 10px;font-size:12px}}@media(min-width:600px){body{padding:22px 0}.app{background:var(--bg);border-radius:24px;box-shadow:0 12px 50px #26334a14;min-height:calc(100vh - 44px)}}@media(max-width:380px){.app{padding-left:11px;padding-right:11px}.balance{padding:15px 13px;grid-template-columns:46px minmax(0,1fr);column-gap:9px}.wallet-symbol{width:46px;height:46px}.amount{font-size:clamp(23px,7vw,27px)}.amount small{font-size:16px}.white-btn{padding:9px 15px}.task{grid-template-columns:46px minmax(0,1fr) auto;gap:8px}.app-icon{width:46px;height:46px}.reward{font-size:14px}}
+.delete-tx{border:0;background:#fff0f0;color:#cf4b4b;border-radius:8px;padding:5px 8px;font-size:11px;margin-top:4px}
+.profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.profile-stat{background:#f6f8fa;border-radius:13px;padding:12px}
+.profile-stat strong{display:block;font-size:20px;color:#078f64}.profile-stat span{font-size:12px;color:#858b98}
+
+.methods{grid-template-columns:repeat(2,minmax(0,1fr))}
+.brand-mark{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+.elcart-mark{background:#f3f8ff;color:#1768b3;border:1px solid #dce9f8}
+.ziber-mark{background:#f3f5f7;color:#34465c;border:1px solid #e3e7ed}
+.tinkoff-mark{background:#ffdf00;color:#171717;border:1px solid #f2d500}
+#settingsPage .panel,#profilePage .panel{margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:105px;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#202a33;color:#fff;padding:10px 16px;border-radius:22px;font-size:13px;font-weight:650;box-shadow:0 6px 20px #1112;z-index:30;transition:opacity .18s ease,transform .18s ease;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.transaction-tap{cursor:pointer;transition:background .15s ease}
+.transaction-tap:active{background:#f8faf9}
+.transaction-tap:focus-visible{outline:2px solid #079766;outline-offset:2px}
+#modalFields .delete-tx{font-size:14px}
+@media(min-width:600px){.methods{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main class="app">
+<section id="homePage" class="page active">
+<header class="top"><div><h1>Кошелёк</h1><div class="sub">Ваш баланс и выплаты</div></div><button class="secondary" style="padding:8px 10px;font-size:12px" onclick="showPage('settingsPage')">⚙ Настройки</button></header>
+<div class="balance"><div class="wallet-symbol"><svg viewBox="0 0 48 48" fill="none" stroke="white" stroke-width="2.6"><path d="M8 14.5h28a4 4 0 0 1 4 4v19H10a5 5 0 0 1-5-5v-22a5 5 0 0 1 5-5h25v7"/><path d="M32 22h11v10H32a5 5 0 0 1 0-10Z"/><circle cx="34" cy="27" r="1" fill="white"/></svg></div><div class="balance-copy"><div class="balance-label">Баланс на счёте</div><div class="amount" id="balanceValue">87 849 <small>сом</small></div><div class="balance-note">Доступно для вывода</div></div><button class="white-btn" onclick="openWithdraw()">Вывести</button></div>
+<div class="quick" style="grid-template-columns:repeat(2,1fr);max-width:330px">
+<button onclick="showPage('historyPage')"><span class="qicon qpurple">◷</span>История</button>
+<button onclick="showPage('profilePage')"><span class="qicon qblue">♙</span>Профиль</button>
+</div>
+<div class="section-head"><h2>История операций</h2><button class="muted-select" onclick="showPage('historyPage')">Все операции　›</button></div>
+<div class="transactions" id="homeTransactions"></div>
+<button class="more" onclick="showPage('historyPage')">Открыть всю историю　⌄</button>
+<h2 class="withdraw-title">Вывод средств</h2><div class="withdraw-sub">Выберите удобный способ вывода</div>
+<div class="methods">
+<div class="method" onclick="openWithdraw('MBANK')"><div class="bank-icon"><img alt="MBANK" src="https://mbank.kg/favicon.ico"></div><b>MBANK</b><small>От 100 сом</small></div>
+<div class="method" onclick="openWithdraw('O!Bank')"><div class="bank-icon"><svg viewBox="0 0 52 52" role="img" aria-label="O!Bank"><rect width="52" height="52" rx="14" fill="#F0047F"/><path d="M13 26.5c0-7.5 5.4-13 13-13s13 5.5 13 13-5.4 12.5-13 12.5-13-5-13-12.5Zm7.1 0c0 3.8 2.1 6.6 5.9 6.6s5.9-2.8 5.9-6.6-2.1-6.6-5.9-6.6-5.9 2.8-5.9 6.6Z" fill="#fff"/><path d="M39 13h-5.5l-1 15h5.5L39 13Zm-4 17a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" fill="#fff"/></svg></div><b>O!Bank</b><small>От 100 сом</small></div>
+<div class="method" onclick="openWithdraw('Элкарт')"><div class="bank-icon"><img alt="Элкарт" src="https://ipc.kg/wp-content/uploads/2023/10/elcard_logo_newrus2.png" style="object-fit:contain;background:#fff"></div><b>Элкарт</b><small>От 100 сом</small></div>
+<div class="method" onclick="openWithdraw('СберБанк')"><div class="bank-icon"><img alt="СберБанк" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sberbank_logo_2020_en.png" style="object-fit:contain"></div><b>СберБанк</b><small>От 100 сом</small></div>
+<div class="method" onclick="openWithdraw('Т-Банк')"><div class="bank-icon"><img alt="Т-Банк" src="https://commons.wikimedia.org/wiki/Special:FilePath/T-Bank_group_logo.svg" style="object-fit:contain"></div><b>Т-Банк (Тинькофф)</b><small>От 100 сом</small></div>
+</div>
+</section>
+
+<section id="tasksPage" class="page">
+<div class="tasks-header"><button class="back" onclick="showPage('homePage')">‹</button><div><div class="tasks-title">Задания</div><div class="tasks-total">20 заданий · награда за выполнение</div></div><select class="filter" id="taskFilter" onchange="filterTasks(this.value)"><option value="all">Все типы</option><option value="instagram">Instagram</option><option value="youtube">YouTube</option><option value="tiktok">TikTok</option><option value="telegram">Telegram</option></select></div>
+<div class="task-list" id="taskList"></div>
+<p class="hint">Демо-режим: выполнение подписок здесь не проверяется платформами. Начисления — виртуальные внутри этого прототипа.</p>
+</section>
+
+<section id="historyPage" class="page">
+<div class="tasks-header"><button class="back" onclick="showPage('homePage')">‹</button><div><div class="tasks-title">История операций</div><div class="tasks-total">Доходы, выплаты и задания</div></div></div>
+<div class="history-summary"><div><small>Всего доходов</small><strong id="incomeTotal">0 сом</strong></div><div><small>Операций</small><strong id="operationCount">0</strong></div></div>
+<div class="section-head"><h2>Все операции</h2><button class="muted-select" onclick="showPage('settingsPage')">＋ Добавить</button></div>
+<div class="transactions" id="allTransactions"></div>
+</section>
+
+<section id="settingsPage" class="page">
+<div class="tasks-header"><button class="back" onclick="showPage('homePage')">‹</button><div><div class="tasks-title">Настройки</div><div class="tasks-total">Управление аккаунтом и балансом</div></div></div>
+<div class="panel"><h3>Профиль</h3>
+<label class="field"><span>Имя</span><input id="profileName" placeholder="Ваше имя"></label>
+<label class="field"><span>Статус</span><select id="profileStatus">
+<option value="🌟 Активный пользователь">🌟 Активный пользователь</option><option value="💚 На позитиве">💚 На позитиве</option><option value="🚀 Иду к цели">🚀 Иду к цели</option><option value="💸 Зарабатываю">💸 Зарабатываю</option><option value="🔥 В деле">🔥 В деле</option><option value="😊 Хорошее настроение">😊 Хорошее настроение</option><option value="👑 VIP пользователь">👑 VIP пользователь</option><option value="✨ Новичок">✨ Новичок</option><option value="🏆 Чемпион заданий">🏆 Чемпион заданий</option><option value="☕ На отдыхе">☕ На отдыхе</option><option value="🎯 Цель — результат">🎯 Цель — результат</option><option value="💎 Особенный пользователь">💎 Особенный пользователь</option>
+</select></label>
+<label class="field"><span>Фото профиля</span><input id="avatarFile" type="file" accept="image/*" onchange="changeAvatar(event)"></label>
+<button class="primary" onclick="saveProfile()">Сохранить профиль</button></div>
+<div class="panel"><h3>Друзья и задания</h3>
+<label class="field"><span>Количество друзей</span><input id="profileFriends" type="number" min="0" step="1"></label>
+<label class="field"><span>Выполнено заданий</span><input id="profileTasks" type="number" min="0" step="1"></label>
+<button class="secondary" onclick="saveProfileStats()">Сохранить статистику</button></div>
+<div class="panel"><h3>Баланс</h3><label class="field"><span>Установить баланс вручную, сом</span><input id="manualBalance" type="number" min="0" step=".01"></label><button class="secondary" onclick="setBalance()">Сохранить баланс</button></div>
+<div class="panel"><h3>Добавить доход</h3>
+<label class="field"><span>Откуда пришёл доход</span><input id="incomeSource" placeholder="Например: Выполнение заданий"></label>
+<div class="row"><label class="field"><span>Сумма, сом</span><input id="incomeAmount" type="number" min="0.01" step="0.01" placeholder="500"></label><label class="field"><span>Дата и время</span><input id="incomeDate" type="datetime-local"></label></div>
+<button class="primary" onclick="addIncome()">Добавить в историю и баланс</button></div>
+<div class="panel"><h3>Настройки вывода</h3>
+<label class="field"><span>Сумма вывода по умолчанию, сом</span><input id="defaultWithdrawAmount" type="number" min="100" step="1" placeholder="100"></label>
+<label class="field"><span>Дата и время вывода по умолчанию</span><input id="defaultWithdrawDate" type="datetime-local"></label>
+<button class="secondary" onclick="saveWithdrawSettings()">Сохранить настройки вывода</button>
+<p class="hint">При оформлении вывода сумму и дату можно изменить ещё раз.</p></div>
+<div class="panel"><p class="hint">Демо-сайт: данные хранятся локально в браузере. Реальные банковские переводы не выполняются.</p></div>
+</section>
+
+<section id="profilePage" class="page">
+<div class="tasks-header"><button class="back" onclick="showPage('homePage')">‹</button><div><div class="tasks-title">Профиль</div><div class="tasks-total">Личные данные</div></div></div>
+<div class="panel"><div class="profile-head"><div class="avatar" id="avatarPreview">U</div><div><div class="profile-name" id="profileNamePreview">Пользователь</div><div class="profile-status" id="profileStatusPreview">🌟 Активный пользователь</div></div></div>
+<div class="profile-stats"><div class="profile-stat"><strong id="friendsStat">0</strong><span>Друзей</span></div><div class="profile-stat"><strong id="tasksStat">0</strong><span>Заданий выполнено</span></div></div>
+<button class="secondary" style="margin-top:14px" onclick="showPage('settingsPage')">⚙ Настройки профиля</button></div>
+
+</section>
+
+<section id="friendsPage" class="page">
+<div class="tasks-header"><div><div class="tasks-title">Друзья</div><div class="tasks-total">Приглашайте друзей в демо-проект</div></div></div>
+<div class="panel"><h3>Реферальная ссылка</h3><p class="hint">Функция приглашений пока демонстрационная.</p><button class="primary" onclick="copyInvite()">Скопировать ссылку</button></div>
+</section>
+
+<nav class="bottom">
+<button class="navitem active" data-page="homePage" onclick="showPage('homePage',this)"><span class="navicon">⌂</span>Главная</button>
+<button class="navitem" data-page="tasksPage" onclick="showPage('tasksPage',this)"><span class="navicon">▤</span>Задания</button>
+<button class="navitem" data-page="historyPage" onclick="showPage('historyPage',this)"><span class="navicon">▱</span>История</button>
+<button class="navitem" data-page="friendsPage" onclick="showPage('friendsPage',this)"><span class="navicon">♧</span>Друзья</button>
+<button class="navitem" data-page="profilePage" onclick="showPage('profilePage',this)"><span class="navicon">♙</span>Профиль</button>
+</nav>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">×</button><h3 id="modalTitle">Вывод средств</h3><p id="modalText">Демо-операция.</p><div id="modalFields"></div><button class="primary" id="modalSubmit" onclick="submitModal()">Продолжить</button></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>Number(n||0).toLocaleString('ru-RU',{maximumFractionDigits:2});
+const nowLocal=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
+let state=JSON.parse(localStorage.getItem('walletDemoState')||'null')||{balance:87849,history:[
+{id:1,type:'out',title:'Вывод средств',source:'На карту MBANK',amount:77000,date:new Date(Date.now()-3600000).toISOString(),method:'MBANK'},
+{id:2,type:'out',title:'Вывод средств',source:'На карту O!Bank',amount:89500,date:new Date(Date.now()-86400000).toISOString(),method:'O!Bank'},
+{id:3,type:'out',title:'Вывод средств',source:'На карту MBANK',amount:67000,date:'2025-08-30T14:11:00',method:'MBANK'},
+{id:4,type:'in',title:'Зачисление',source:'Выполнение заданий',amount:12400,date:'2025-08-30T12:03:00'},
+{id:5,type:'in',title:'Зачисление',source:'Партнёрские бонусы',amount:8650,date:'2025-08-29T18:21:00'}],profile:{name:'Пользователь',status:'🌟 Активный пользователь',avatar:'',friends:0,tasks:0}};
+if(!state.profile)state.profile={name:'Пользователь',status:'🌟 Активный пользователь',avatar:'',friends:0,tasks:0};
+if(state.profile.friends==null)state.profile.friends=0;if(state.profile.tasks==null)state.profile.tasks=0;
+state.history.forEach(t=>{if(t.method==='Зибер Банк')t.method='СберБанк';if(t.method==='Тинькофф')t.method='Т-Банк';});
+if(!state.withdrawSettings)state.withdrawSettings={amount:100,date:''};
+function ledgerNet(){return state.history.reduce((s,t)=>s+(t.type==='in'?1:-1)*Number(t.amount||0),0)}
+if(typeof state.openingBalance!=='number')state.openingBalance=Number(state.balance||0)-ledgerNet();
+function recalcBalance(){state.balance=state.openingBalance+ledgerNet();}
+function persist(){localStorage.setItem('walletDemoState',JSON.stringify(state));renderAll()}
+function dateText(iso){const d=new Date(iso);return d.toLocaleString('ru-RU',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function bankLogo(method){
+if(method==='MBANK')return '<img alt="MBANK" src="https://mbank.kg/favicon.ico">';
+if(method==='O!Bank')return '<svg viewBox="0 0 52 52" role="img" aria-label="O!Bank"><rect width="52" height="52" rx="14" fill="#F0047F"/><path d="M13 26.5c0-7.5 5.4-13 13-13s13 5.5 13 13-5.4 12.5-13 12.5-13-5-13-12.5Zm7.1 0c0 3.8 2.1 6.6 5.9 6.6s5.9-2.8 5.9-6.6-2.1-6.6-5.9-6.6-5.9 2.8-5.9 6.6Z" fill="#fff"/><path d="M39 13h-5.5l-1 15h5.5L39 13Zm-4 17a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" fill="#fff"/></svg>';
+if(method==='Элкарт')return '<img alt="Элкарт" src="https://ipc.kg/wp-content/uploads/2023/10/elcard_logo_newrus2.png" style="object-fit:contain;background:#fff">';
+if(method==='СберБанк')return '<img alt="СберБанк" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sberbank_logo_2020_en.png" style="object-fit:contain">';
+if(method==='Т-Банк'||method==='Тинькофф')return '<img alt="Т-Банк" src="https://commons.wikimedia.org/wiki/Special:FilePath/T-Bank_group_logo.svg" style="object-fit:contain">';
+return '<svg viewBox="0 0 52 52"><rect x="3" y="3" width="46" height="46" rx="13" fill="#f0f1f4"/><path d="M13 26a13 13 0 1 1 4 9" fill="none" stroke="#6b7280" stroke-width="3"/><path d="M12 18v9h9" fill="none" stroke="#6b7280" stroke-width="3"/></svg>';
+}
+function transactionHTML(t){let positive=t.type==='in';return `<div class="transaction transaction-tap" role="button" tabindex="0" onclick="openTransactionActions(${t.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTransactionActions(${t.id})}"><div class="bank-icon">${bankLogo(t.method)}</div><div><div class="tx-title">${escapeHTML(t.title)}</div><div class="tx-date">${dateText(t.date)}</div></div><div class="tx-right"><div class="tx-amount ${positive?'':'negative'}">${positive?'+':'−'} ${money(t.amount)} сом</div><span class="success">✓ Успешно</span></div></div>`}
+function renderAll(){
+recalcBalance();
+$('balanceValue').innerHTML=money(state.balance)+' <small>сом</small>';
+const sorted=[...state.history].sort((a,b)=>new Date(b.date)-new Date(a.date));
+$('homeTransactions').innerHTML=sorted.slice(0,4).map(transactionHTML).join('')||'<div class="empty">Операций пока нет</div>';
+$('allTransactions').innerHTML=sorted.map(transactionHTML).join('')||'<div class="empty">История пока пустая</div>';
+const income=state.history.filter(x=>x.type==='in').reduce((s,x)=>s+Number(x.amount),0);
+$('incomeTotal').textContent=money(income)+' сом';$('operationCount').textContent=state.history.length;
+$('manualBalance').value=state.balance;
+$('profileNamePreview').textContent=state.profile.name;$('profileStatusPreview').textContent=state.profile.status;
+$('profileName').value=state.profile.name;$('profileStatus').value=state.profile.status;
+$('profileFriends').value=state.profile.friends;$('profileTasks').value=state.profile.tasks;
+$('defaultWithdrawAmount').value=state.withdrawSettings?.amount??100;$('defaultWithdrawDate').value=state.withdrawSettings?.date||nowLocal();
+$('friendsStat').textContent=state.profile.friends;$('tasksStat').textContent=state.profile.tasks;
+$('avatarPreview').innerHTML=state.profile.avatar?`<img src="${state.profile.avatar}">`:escapeHTML((state.profile.name||'U').trim().charAt(0).toUpperCase()||'U');
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('active',n.dataset.page===id));window.scrollTo({top:0,behavior:'instant'});if(id==='tasksPage'){taskRender();filterTasks($('taskFilter').value)}if(id==='historyPage'||id==='homePage')renderAll()}
+function addIncome(){let source=$('incomeSource').value.trim(),amount=Number($('incomeAmount').value),date=$('incomeDate').value;if(!source||!amount||amount<=0||!date){alert('Заполните источник, сумму и дату.');return}state.history.push({id:Date.now(),type:'in',title:'Зачисление',source,amount,date:new Date(date).toISOString()});recalcBalance();$('incomeSource').value='';$('incomeAmount').value='';$('incomeDate').value=nowLocal();persist();alert('Доход добавлен в историю и баланс.');showPage('historyPage')}
+function setBalance(){let v=Number($('manualBalance').value);if(!Number.isFinite(v)||v<0){alert('Укажите корректный баланс');return}state.openingBalance=v-ledgerNet();recalcBalance();persist();alert('Баланс сохранён.')}
+function deleteTransaction(id){const before=state.history.length;state.history=state.history.filter(x=>String(x.id)!==String(id));if(state.history.length===before){showToast('Операция не найдена');return}recalcBalance();persist();closeModal();showToast('Операция удалена');}
+function editTransaction(id){let t=state.history.find(x=>String(x.id)===String(id));if(!t)return;openModal('edit',t)}
+function openTransactionActions(id){let t=state.history.find(x=>String(x.id)===String(id));if(!t)return;openModal('actions',t)}
+function openWithdraw(method='MBANK'){openModal('withdraw',{method})}
+let modalMode='',modalData=null;
+function openModal(mode,data=null){modalMode=mode;modalData=data;$('modalFields').innerHTML='';$('modalTitle').textContent=mode==='withdraw'?'Вывод средств':mode==='actions'?'Операция': 'Изменить операцию';
+$('modalText').textContent=mode==='withdraw'?'Демо-заявка на вывод. Реальный перевод не выполняется.':mode==='actions'?'Выберите действие для этой операции.':'Измените источник, сумму и дату операции.';
+$('modalSubmit').style.display=mode==='actions'?'none':'block';
+if(mode==='actions')$('modalFields').innerHTML=`<div class="panel" style="margin:8px 0"><div class="tx-title">${escapeHTML(data.title)}</div><div class="tx-amount">${data.type==='in'?'+':'−'} ${money(data.amount)} сом</div><div class="tx-date">${dateText(data.date)}</div><div class="hint">${escapeHTML(data.title==='Вывод средств'?(data.method||'Вывод средств'):(data.source||''))}</div></div><button class="secondary" style="width:100%;margin:4px 0" onclick="editTransaction(${data.id})">Изменить</button><button class="delete-tx" style="width:100%;padding:12px;margin:4px 0" onclick="deleteTransaction(${data.id})">Удалить</button>`;
+else if(mode==='withdraw')$('modalFields').innerHTML=`<label class="field"><span>Банк / карта</span><select id="withdrawMethod" onchange="updateRecipientField()"><option ${data?.method==='MBANK'?'selected':''}>MBANK</option><option ${data?.method==='O!Bank'?'selected':''}>O!Bank</option><option ${data?.method==='Элкарт'?'selected':''}>Элкарт</option><option ${data?.method==='СберБанк'?'selected':''}>СберБанк</option><option ${data?.method==='Т-Банк'?'selected':''}>Т-Банк</option></select></label><label class="field"><span>Куда отправить</span><select id="recipientType" onchange="updateRecipientField()"><option value="card">Номер карты</option><option value="phone">Номер телефона</option></select></label><label class="field"><span id="recipientLabel">Номер карты</span><input id="recipientValue" type="text" inputmode="numeric" autocomplete="off" placeholder="Введите номер карты"></label><label class="field"><span>Сумма, сом</span><input id="withdrawAmount" type="number" min="100" step="1" value="${Number(state.withdrawSettings?.amount||100)}"></label><label class="field"><span>Дата и время</span><input id="withdrawDate" type="datetime-local" value="${escapeHTML(state.withdrawSettings?.date||nowLocal())}"></label><p class="hint">Номер карты или телефона не сохраняется в истории. Реальный перевод не выполняется.</p>`;
+else $('modalFields').innerHTML=`<label class="field"><span>Тип операции</span><select id="editType"><option value="in" ${data.type==='in'?'selected':''}>Доход (+)</option><option value="out" ${data.type==='out'?'selected':''}>Расход (−)</option></select></label><label class="field"><span>Источник / описание</span><input id="editSource" value="${escapeHTML(data.source)}"></label><label class="field"><span>Сумма, сом</span><input id="editAmount" type="number" min="0.01" step="0.01" value="${data.amount}"></label><label class="field"><span>Дата и время</span><input id="editDate" type="datetime-local" value="${new Date(data.date).toISOString().slice(0,16)}"></label>`;
+$('modal').classList.add('show')}
+function updateRecipientField(){let phone=$('recipientType')?.value==='phone';if($('recipientLabel'))$('recipientLabel').textContent=phone?'Номер телефона':'Номер карты';if($('recipientValue')){$('recipientValue').placeholder=phone?'+996 700 000 000':'Введите номер карты';$('recipientValue').inputMode=phone?'tel':'numeric';}}
+function saveWithdrawSettings(){let amount=Number($('defaultWithdrawAmount').value),date=$('defaultWithdrawDate').value;if(!Number.isFinite(amount)||amount<100||!date){alert('Укажите сумму от 100 сом и дату/время.');return}state.withdrawSettings={amount,date};persist();alert('Настройки вывода сохранены.');}
+function closeModal(){$('modal').classList.remove('show');$('modalSubmit').style.display='block'}
+function submitModal(){if(modalMode==='withdraw'){let amount=Number($('withdrawAmount').value),method=$('withdrawMethod').value,recipient=$('recipientValue').value.trim(),date=$('withdrawDate').value;if(!recipient){alert('Введите номер карты или телефона.');return}if(!amount||amount<100||amount>state.balance){alert('Сумма должна быть от 100 сом и не больше баланса.');return}if(!date){alert('Укажите дату и время.');return}state.history.push({id:Date.now(),type:'out',title:'Вывод средств',source:'Вывод на '+method,amount,date:new Date(date).toISOString(),method});recalcBalance();persist();alert('Демо-заявка добавлена в историю. Данные получателя не сохраняются. Реальный перевод не выполняется.')}else{let t=modalData;t.type=$('editType').value;t.title=t.type==='in'?'Зачисление':'Операция';t.source=$('editSource').value.trim();t.amount=Number($('editAmount').value);t.date=new Date($('editDate').value).toISOString();if(!t.source||!t.amount||t.amount<=0){alert('Проверьте поля');return}recalcBalance();persist()}closeModal()}
+function saveProfile(){state.profile.name=$('profileName').value.trim()||'Пользователь';state.profile.status=$('profileStatus').value||'🌟 Активный пользователь';persist();alert('Профиль сохранён.');}
+function saveProfileStats(){state.profile.friends=Math.max(0,parseInt($('profileFriends').value||'0',10));state.profile.tasks=Math.max(0,parseInt($('profileTasks').value||'0',10));persist();alert('Статистика сохранена.');}
+function changeAvatar(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{state.profile.avatar=r.result;persist()};r.readAsDataURL(f)}
+function showToast(message){const el=$('toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
+async function copyInvite(){const link=location.href;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(link)}else{const box=document.createElement('textarea');box.value=link;box.setAttribute('readonly','');box.style.position='fixed';box.style.opacity='0';document.body.appendChild(box);box.select();const copied=document.execCommand('copy');box.remove();if(!copied)throw new Error('copy failed')}showToast('Ссылка скопирована')}catch(e){showToast('Не удалось скопировать ссылку')}}
+const socials=[
+['Instagram','instagram','https://www.instagram.com/instagram/','90'],
+['Instagram','instagram','https://www.instagram.com/natgeo/','90'],
+['Instagram','instagram','https://www.instagram.com/nasa/','90'],
+['Instagram','instagram','https://www.instagram.com/adidas/','90'],
+['Instagram','instagram','https://www.instagram.com/nike/','90'],
+['Instagram','instagram','https://www.instagram.com/spotify/','90'],
+['Instagram','instagram','https://www.instagram.com/netflix/','90'],
+['Instagram','instagram','https://www.instagram.com/lego/','90'],
+['Instagram','instagram','https://www.instagram.com/google/','90'],
+['Instagram','instagram','https://www.instagram.com/apple/','90'],
+['Instagram','instagram','https://www.instagram.com/unesco/','90'],
+['Instagram','instagram','https://www.instagram.com/who/','90'],
+['Instagram','instagram','https://www.instagram.com/unicef/','90'],
+['Instagram','instagram','https://www.instagram.com/ted/','90'],
+['Instagram','instagram','https://www.instagram.com/bbcnews/','90'],
+['Instagram','instagram','https://www.instagram.com/nytimes/','90'],
+['Instagram','instagram','https://www.instagram.com/instagramforbusiness/','90'],
+['Instagram','instagram','https://www.instagram.com/unsplash/','90'],
+['Instagram','instagram','https://www.instagram.com/nationalgeographic/','90'],
+['Instagram','instagram','https://www.instagram.com/mit/','90'],
+['YouTube','youtube','https://www.youtube.com/@YouTube','75'],
+['YouTube','youtube','https://www.youtube.com/@TED','75'],
+['YouTube','youtube','https://www.youtube.com/@NASA','75'],
+['YouTube','youtube','https://www.youtube.com/@NationalGeographic','75'],
+['YouTube','youtube','https://www.youtube.com/@BBCNews','75'],
+['YouTube','youtube','https://www.youtube.com/@UNICEF','75'],
+['YouTube','youtube','https://www.youtube.com/@Google','75'],
+['YouTube','youtube','https://www.youtube.com/@LEGO','75'],
+['YouTube','youtube','https://www.youtube.com/@Spotify','75'],
+['YouTube','youtube','https://www.youtube.com/@Apple','75'],
+['TikTok','tiktok','https://www.tiktok.com/@tiktok','85'],
+['TikTok','tiktok','https://www.tiktok.com/@nike','85'],
+['TikTok','tiktok','https://www.tiktok.com/@natgeo','85'],
+['TikTok','tiktok','https://www.tiktok.com/@nasa','85'],
+['TikTok','tiktok','https://www.tiktok.com/@spotify','85'],
+['TikTok','tiktok','https://www.tiktok.com/@netflix','85'],
+['TikTok','tiktok','https://www.tiktok.com/@unicef','85'],
+['TikTok','tiktok','https://www.tiktok.com/@bbcnews','85'],
+['TikTok','tiktok','https://www.tiktok.com/@adidas','85'],
+['TikTok','tiktok','https://www.tiktok.com/@lego','85'],
+['Telegram','telegram','https://t.me/telegram','70'],
+['Telegram','telegram','https://t.me/durov','70'],
+['Telegram','telegram','https://t.me/nasa','70'],
+['Telegram','telegram','https://t.me/UNICEF','70'],
+['Telegram','telegram','https://t.me/WHO','70'],
+['Telegram','telegram','https://t.me/UNESCO','70'],
+['Telegram','telegram','https://t.me/TEDtalks','70'],
+['Telegram','telegram','https://t.me/bbcnews','70'],
+['Telegram','telegram','https://t.me/Reuters','70'],
+['Telegram','telegram','https://t.me/NatGeo','70']
+];
+function instagramSVG(){return `<svg viewBox="0 0 52 52"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffbd45"/><stop offset=".48" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect width="52" height="52" rx="14" fill="url(#ig)"/><rect x="12" y="12" width="28" height="28" rx="8" fill="none" stroke="white" stroke-width="3"/><circle cx="26" cy="26" r="7" fill="none" stroke="white" stroke-width="3"/><circle cx="35" cy="17" r="2" fill="white"/></svg>`}
+function youtubeSVG(){return `<svg viewBox="0 0 52 52"><rect width="52" height="52" rx="14" fill="#f00000"/><path d="M42 18.2a5 5 0 0 0-3.5-3.5C35.4 14 26 14 26 14s-9.4 0-12.5.7a5 5 0 0 0-3.5 3.5C9.3 21.3 9.3 26 9.3 26s0 4.7.7 7.8a5 5 0 0 0 3.5 3.5C16.6 38 26 38 26 38s9.4 0 12.5-.7a5 5 0 0 0 3.5-3.5c.7-3.1.7-7.8.7-7.8s0-4.7-.7-7.8Z" fill="white"/><path d="m22 32 11-6-11-6v12Z" fill="#f00000"/></svg>`}
+function tiktokSVG(){return `<svg viewBox="0 0 52 52"><rect width="52" height="52" rx="14" fill="#111"/><path d="M31 10v21.2a8.3 8.3 0 1 1-7-8.2v6a2.8 2.8 0 1 0 1.5 2.5V10h5.5c.4 4.2 2.5 6.7 7 7.5v5.7c-3-.3-5.3-1.4-7-3.2V10Z" fill="#25F4EE" transform="translate(-1 1)"/><path d="M33 9v21.2a8.3 8.3 0 1 1-7-8.2v6a2.8 2.8 0 1 0 1.5 2.5V9H33c.4 4.2 2.5 6.7 7 7.5v5.7c-3-.3-5.3-1.4-7-3.2V9Z" fill="#FE2C55" opacity=".9" transform="translate(1 0)"/><path d="M32 9v21.2a8.3 8.3 0 1 1-7-8.2v6a2.8 2.8 0 1 0 1.5 2.5V9H32c.4 4.2 2.5 6.7 7 7.5v5.7c-3-.3-5.3-1.4-7-3.2V9Z" fill="#fff"/></svg>`}
+function telegramSVG(){return `<svg viewBox="0 0 52 52"><rect width="52" height="52" rx="14" fill="#229ED9"/><path d="m11 25 28-11c1.3-.5 2.4.3 2 1.9l-4.8 22.6c-.3 1.6-1.3 2-2.6 1.2l-7.5-5.5-3.6 3.5c-.4.4-.8.8-1.6.8l.5-7.8 14.3-12.9c.6-.5-.1-.8-.8-.3L17.3 28.4l-7.4-2.3c-1.6-.5-1.6-1.6 1.1-2.7Z" fill="white"/></svg>`}
+function shuffleTasks(items){let a=[...items];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let displayedTasks=[];
+function platformTaskTitle(type){return ({instagram:'Подписка на Instagram',youtube:'Задание YouTube',tiktok:'Подписка на TikTok',telegram:'Задание Telegram'})[type]||'Задание'}
+function platformSVG(type){return ({instagram:instagramSVG,youtube:youtubeSVG,tiktok:tiktokSVG,telegram:telegramSVG})[type]||instagramSVG}
+function taskRender(){let list=$('taskList');displayedTasks=shuffleTasks(socials);list.innerHTML=displayedTasks.map((t,i)=>`<article class="task" id="task${i}" data-type="${t[1]}"><div class="app-icon">${platformSVG(t[1])()}</div><div><div class="task-name">${platformTaskTitle(t[1])}</div><div class="task-date">Награда за выполнение</div></div><div class="reward">+ ${t[3]} сом</div><div class="task-action"><a class="task-link" href="${t[2]}" target="_blank" rel="noopener">Перейти ↗</a><button class="do-btn" onclick="completeTask(${i})">Выполнить</button></div></article>`).join('')}
+function completeTask(i){let item=$('task'+i),task=displayedTasks[i];if(!item||!task||item.classList.contains('completed'))return;item.classList.add('completed');let btn=item.querySelector('.do-btn');btn.classList.add('done');btn.textContent='✓ Выполнено';let reward=Number(task[3]);state.profile.tasks=Number(state.profile.tasks||0)+1;state.history.push({id:Date.now()+i,type:'in',title:'Зачисление',source:'Задание: '+task[1],amount:reward,date:new Date().toISOString()});recalcBalance();persist()}
+function filterTasks(v){document.querySelectorAll('.task').forEach(t=>t.style.display=v==='all'||t.dataset.type===v?'grid':'none')}
+$('incomeDate').value=nowLocal();taskRender();renderAll();
+</script>
+</body></html>
